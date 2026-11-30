@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intake Guard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Intake Guard</h1>
+      <p>Triage sensitive messages. Short ones never leave your browser. Long ones go to the cloud only after personal details are stripped out.</p>
+      <div class="bar"><span id="nano" class="chip">Checking Nano</span><button id="dl" class="ghost" hidden>Download model</button></div>
+    </header>
+
+    <section class="in">
+      <div class="samples">Try: <button data-sample="health" class="ghost">Health intake</button><button data-sample="billing" class="ghost">Billing complaint</button><button data-sample="long" class="ghost">Long thread</button></div>
+      <textarea id="text" rows="8" placeholder="Paste a customer or patient message"></textarea>
+      <div class="row"><span id="count"></span><label><input type="checkbox" id="force" /> Force cloud (deep analysis)</label><button id="go">Analyze message</button></div>
+    </section>
+
+    <p id="err" class="err" hidden></p>
+
+    <section id="out" hidden>
+      <div id="lane" class="lane" data-route="device">
+        <div class="node a">This device</div><div class="wire"><i></i></div><div class="node b">Gemini cloud</div>
+      </div>
+      <h2 id="routeLabel"></h2><p id="routeWhy" class="muted"></p>
+      <dl>
+        <dt>Category</dt><dd id="cat"></dd>
+        <dt>Urgency</dt><dd id="urg"></dd>
+        <dt>Summary</dt><dd id="sum"></dd>
+        <dt>Next step for staff</dt><dd id="next"></dd>
+        <dt>Personal data found</dt><dd id="pii"></dd>
+      </dl>
+      <details id="sentBox" hidden open><summary>Exactly what was sent to the cloud</summary><pre id="sent"></pre></details>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
